@@ -58,6 +58,12 @@ export async function POST(request: Request) {
     );
   }
 
-  // Exact demo shape from Bun docs — Response accepts Bun.Image as body.
-  return new Response(new Bun.Image(upload).resize(200).jpeg());
+  // Bun.Image 可直接作 Response body，但 Next/TS 的 BodyInit 不含该类型，先转 Blob
+  const body = await new Bun.Image(upload).resize(200).jpeg().blob();
+  return new Response(body, {
+    headers: {
+      "Content-Type": body.type || "image/jpeg",
+      "Cache-Control": "no-store",
+    },
+  });
 }
