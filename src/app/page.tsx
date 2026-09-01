@@ -73,7 +73,7 @@ export default function Home() {
             <code className="rounded bg-slate-900/5 px-1.5 py-0.5 font-mono text-sm">
               bun --bun next dev
             </code>{" "}
-            启动，这样路由与服务端组件才能调用 Bun API。
+            启动，这样路由与服务端组件才能调用 Bun API。向下滚动，内容会从沙粒中重新聚合成形。
           </p>
         </header>
 
