@@ -1,5 +1,6 @@
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { resolveChromeBinary, chromeExtraArgv } from "./chrome-runtime";
 
 /** macOS / Linux / Windows 上 Chrome 用户数据目录（作为 --user-data-dir） */
 export function chromeUserDataDir() {
@@ -693,8 +694,14 @@ export async function exitFullscreen(view: CdpView) {
 export async function createChromeView(mode: "attach" | "profile") {
   const width = 1920;
   const height = 1080;
+  const chromePath = await resolveChromeBinary();
 
   if (mode === "profile") {
+    if (!chromePath) {
+      throw new Error(
+        "未找到 Chrome/Chromium。请安装 Google Chrome，或设置 BUN_CHROME_PATH。",
+      );
+    }
     return {
       view: new Bun.WebView({
         width,
@@ -702,9 +709,9 @@ export async function createChromeView(mode: "attach" | "profile") {
         backend: {
           type: "chrome",
           url: false,
+          path: chromePath,
           argv: [
-            "--headless=false",
-            "--start-fullscreen",
+            ...chromeExtraArgv(),
             `--window-size=${width},${height}`,
           ],
         },

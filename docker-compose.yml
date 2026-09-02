@@ -1,0 +1,43 @@
+services:
+  bun14:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BUN_VERSION: "1.4.0"
+        BASE_IMAGE: "${BASE_IMAGE:-docker.m.daocloud.io/library/debian:bookworm-slim}"
+        APT_MIRROR: "${APT_MIRROR:-mirrors.tuna.tsinghua.edu.cn}"
+    image: bun14:latest
+    container_name: bun14
+    ports:
+      - "${PORT:-3001}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      BUN_CHROME_PATH: /usr/bin/chromium
+      BUN_CHROME_ARGS: "--no-sandbox,--disable-dev-shm-usage,--disable-gpu,--headless=new"
+      BUN_CHROME_NO_SANDBOX: "1"
+      # 容器内独立 Chrome 用户目录（知乎 profile 模式）
+      BUN_CHROME_USER_DATA: /app/data/chrome-profile
+    volumes:
+      - bun14-output:/app/data/output
+      - bun14-chrome:/app/data/chrome-profile
+    # Chromium 在容器里需要更大的 /dev/shm
+    shm_size: "1gb"
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "bun",
+          "-e",
+          "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  bun14-output:
+  bun14-chrome:

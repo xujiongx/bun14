@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { chromeWebViewBlocker } from "@/lib/chrome-runtime";
 import { probeChromeDebugger } from "@/lib/zhihu-scrape";
 
 export const runtime = "nodejs";
@@ -39,8 +40,7 @@ async function runScrapeSubprocess(mode: "attach" | "profile") {
   const text = stdout.trim();
   if (!text) {
     throw new Error(
-      stderr.trim() ||
-        `抓取子进程无输出（exit ${exitCode}）`,
+      stderr.trim() || `抓取子进程无输出（exit ${exitCode}）`,
     );
   }
 
@@ -63,6 +63,20 @@ async function runScrapeSubprocess(mode: "attach" | "profile") {
 export async function GET(request: Request) {
   if (typeof Bun === "undefined") {
     return bunUnavailable();
+  }
+
+  const blocked = await chromeWebViewBlocker();
+  if (blocked) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: blocked,
+        items: [],
+        markdown: "",
+        html: "",
+      },
+      { status: 503 },
+    );
   }
 
   const url = new URL(request.url);

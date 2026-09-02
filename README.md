@@ -28,3 +28,18 @@ Open [http://localhost:3000](http://localhost:3000). Scripts use `bun --bun next
 - Bun 1.4
 - Next.js 16 (App Router)
 - TypeScript + Tailwind CSS
+
+## Docker 部署
+
+需要 WebView / 知乎 / Terminal 时，请用 Docker（不要依赖 Vercel）：
+
+```bash
+chmod +x scripts/docker-deploy.sh
+./scripts/docker-deploy.sh
+```
+
+详见 [docs/DOCKER.md](docs/DOCKER.md)。
+
+## Vercel
+
+静态展示与 Image / Markdown 可用；WebView、知乎、Terminal 在 Vercel 上不可用。仓库已配置 `vercel.json` 的 `bunVersion: "1.4.x"`。
