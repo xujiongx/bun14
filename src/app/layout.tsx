@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Bun 1.4 · Next.js 演示",
   description:
-    "Bun.Image、Bun.WebView、Bun.markdown、Bun.cron、Bun.Terminal 演示场",
+    "Bun.Image、Bun.WebView、Bun.markdown、Bun.cron、Bun.Terminal、OCR 演示场",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

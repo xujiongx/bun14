@@ -55,6 +55,15 @@ const demos = [
     accent: "border-red-700/25 hover:border-red-700/50",
     tag: "text-red-800 bg-red-50",
   },
+  {
+    href: "/ocr",
+    title: "OCR 文字识别",
+    since: "Tesseract.js",
+    blurb:
+      "浏览器端多语言 OCR：拖入图片或加载英 / 中 / 俄示例，实时进度与词级框标注。",
+    accent: "border-sky-700/25 hover:border-sky-700/50",
+    tag: "text-sky-800 bg-sky-50",
+  },
 ] as const;
 
 export default function Home() {
